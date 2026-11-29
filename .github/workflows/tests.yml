@@ -51,20 +51,26 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha }}
         working-directory: ${{ steps.set-up-homebrew.outputs.repository-path }}
         run: |
+          names=""
           if [ "$EVENT" = "workflow_dispatch" ]; then
             if [ -n "$INPUT" ]; then
               names="$INPUT"
             else
-              names=$(ls Formula/*.rb | xargs -n1 basename | sed 's/\.rb$//')
+              for file in Formula/*.rb; do
+                names="$names $(basename "$file" .rb)"
+              done
             fi
           else
             range_base="${BASE:-$BEFORE}"
             if [ -z "$range_base" ] || ! git cat-file -e "$range_base" 2>/dev/null; then
-              range_base=HEAD~1
+              range_base="HEAD~1"
             fi
-            names=$(git diff --name-only --diff-filter=AM "$range_base" HEAD -- 'Formula/*.rb' | xargs -n1 basename 2>/dev/null | sed 's/\.rb$//')
+            while IFS= read -r file; do
+              [ -n "$file" ] && names="$names $(basename "$file" .rb)"
+            done < <(git diff --name-only --diff-filter=AM "$range_base" HEAD -- 'Formula/*.rb')
           fi
-          echo "names=$(echo $names)" >> "$GITHUB_OUTPUT"
+          names="${names# }"
+          echo "names=$names" >> "$GITHUB_OUTPUT"
           echo "Formulae to test: ${names:-none}"
 
       - name: Install and test
