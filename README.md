@@ -1,3 +1,5 @@
+![homebrew-tap](docs/images/header.png)
+
 # pfrederiksen Homebrew Tap
 
 Install the tap:
