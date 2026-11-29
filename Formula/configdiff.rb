@@ -5,25 +5,16 @@
 class Configdiff < Formula
   desc "Semantic, human-grade diffs for YAML/JSON/HCL configuration files"
   homepage "https://github.com/pfrederiksen/configdiff"
-  version "0.3.0"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
       url "https://github.com/pfrederiksen/configdiff/releases/download/v0.3.0/configdiff_0.3.0_darwin_x86_64.tar.gz"
       sha256 "68415a096fc7c97ff2748b2381e8e2683cc7b52bcf6bc77927d9df5d01ed7778"
-
-      def install
-        bin.install "configdiff"
-      end
     end
     if Hardware::CPU.arm?
       url "https://github.com/pfrederiksen/configdiff/releases/download/v0.3.0/configdiff_0.3.0_darwin_arm64.tar.gz"
       sha256 "e78ac69bd5943dcb228d4f588ec5a4448827a601eed026042a1375de45d2e41b"
-
-      def install
-        bin.install "configdiff"
-      end
     end
   end
 
@@ -31,27 +22,22 @@ class Configdiff < Formula
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
       url "https://github.com/pfrederiksen/configdiff/releases/download/v0.3.0/configdiff_0.3.0_linux_x86_64.tar.gz"
       sha256 "1db6679fdfd9ecee390bc82a9863c9873856047e55a81f3d822dbd801312fd38"
-      def install
-        bin.install "configdiff"
-      end
     end
     if Hardware::CPU.arm? && !Hardware::CPU.is_64_bit?
       url "https://github.com/pfrederiksen/configdiff/releases/download/v0.3.0/configdiff_0.3.0_linux_armv6.tar.gz"
       sha256 "c161c62a777980d1ac5461f391504f2c18b4f59f599d2d3170537a9b1753c383"
-      def install
-        bin.install "configdiff"
-      end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
       url "https://github.com/pfrederiksen/configdiff/releases/download/v0.3.0/configdiff_0.3.0_linux_arm64.tar.gz"
       sha256 "05765d0e72faeda672bd18b216337e3711fb80d4a373c9a581227b3aee72da1a"
-      def install
-        bin.install "configdiff"
-      end
     end
   end
 
+  def install
+    bin.install "configdiff"
+  end
+
   test do
-    system "#{bin}/configdiff version"
+    system "#{bin}/configdiff", "version"
   end
 end

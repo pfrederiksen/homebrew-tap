@@ -1,0 +1,81 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      formulae:
+        description: "Space-separated formula names to install and test (default: all)"
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  syntax:
+    name: Style and audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up Homebrew
+        id: set-up-homebrew
+        uses: Homebrew/actions/setup-homebrew@main
+
+      - name: Check style and audit the tap
+        run: brew test-bot --only-tap-syntax
+
+  formulae:
+    name: Install and test (${{ matrix.os }})
+    needs: syntax
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Set up Homebrew
+        id: set-up-homebrew
+        uses: Homebrew/actions/setup-homebrew@main
+
+      - name: Select formulae
+        id: select
+        env:
+          EVENT: ${{ github.event_name }}
+          INPUT: ${{ github.event.inputs.formulae }}
+          BEFORE: ${{ github.event.before }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        working-directory: ${{ steps.set-up-homebrew.outputs.repository-path }}
+        run: |
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            if [ -n "$INPUT" ]; then
+              names="$INPUT"
+            else
+              names=$(ls Formula/*.rb | xargs -n1 basename | sed 's/\.rb$//')
+            fi
+          else
+            range_base="${BASE:-$BEFORE}"
+            if [ -z "$range_base" ] || ! git cat-file -e "$range_base" 2>/dev/null; then
+              range_base=HEAD~1
+            fi
+            names=$(git diff --name-only --diff-filter=AM "$range_base" HEAD -- 'Formula/*.rb' | xargs -n1 basename 2>/dev/null | sed 's/\.rb$//')
+          fi
+          echo "names=$(echo $names)" >> "$GITHUB_OUTPUT"
+          echo "Formulae to test: ${names:-none}"
+
+      - name: Install and test
+        if: steps.select.outputs.names != ''
+        env:
+          NAMES: ${{ steps.select.outputs.names }}
+        run: |
+          for name in $NAMES; do
+            echo "::group::$name"
+            brew install --formula "pfrederiksen/tap/$name"
+            brew test "pfrederiksen/tap/$name"
+            brew linkage --test "pfrederiksen/tap/$name" || true
+            echo "::endgroup::"
+          done

@@ -48,9 +48,9 @@ Installed from GitHub release archives (macOS and Linux, Intel and Apple Silicon
 | --- | --- | --- | --- |
 | [`aws-access-map`](https://github.com/pfrederiksen/aws-access-map) | 1.0.2 | MIT | Instant “who can reach this?” mapping for AWS resources |
 | [`blast-radius`](https://github.com/pfrederiksen/blast-radius) | 0.1.0 | Apache-2.0 | Local-first AWS dependency graph CLI to understand blast radius before changes |
-| [`cloudnecromancer`](https://github.com/pfrederiksen/cloudnecromancer) | 0.3.0 | MIT | Reconstruct point-in-time AWS infrastructure snapshots by replaying CloudTrail events |
+| [`cloudnecromancer`](https://github.com/pfrederiksen/cloudnecromancer) | 0.3.0 | MIT | Reconstruct point-in-time AWS infrastructure snapshots from CloudTrail events |
 | [`configdiff`](https://github.com/pfrederiksen/configdiff) | 0.3.0 | MIT | Semantic, human-grade diffs for YAML/JSON/HCL configuration files |
-| [`cost-blame`](https://github.com/pfrederiksen/cost-blame) | 0.2.2 | Apache-2.0 | Local-first CLI to attribute AWS cost spikes to services, tags, and likely resources |
+| [`cost-blame`](https://github.com/pfrederiksen/cost-blame) | 0.2.2 | Apache-2.0 | Attribute AWS cost spikes to services, tags, and likely resources |
 | [`mcpsec`](https://github.com/pfrederiksen/mcpsec) | 1.3.0 | Apache-2.0 | OWASP MCP Top 10 security scanner for Model Context Protocol servers |
 | [`rivian-ls`](https://github.com/pfrederiksen/rivian-ls) | 0.5.8 | MIT | Production-quality TUI + headless CLI for monitoring Rivian vehicle telemetry |
 | [`vga-events`](https://github.com/pfrederiksen/vga-events) | 0.8.5 | MIT | CLI tool to check for newly-added VGA Golf state events |
@@ -107,7 +107,14 @@ Behavior and exit codes are defined by each upstream CLI. The formula tests in t
 
 ## Development
 
-There is no application source tree here—only `Formula/*.rb`, this README, `LICENSE`, and `docs/images/`. There are no CI workflows in the repository at present.
+There is no application source tree here—only `Formula/*.rb`, this README, `LICENSE`, `docs/images/`, and the CI workflow.
+
+### Continuous integration
+
+`.github/workflows/tests.yml` runs on every push to `main`, on pull requests, and on demand:
+
+1. **Style and audit**: `brew test-bot --only-tap-syntax` runs `brew style` and `brew audit` across the whole tap (Ubuntu).
+2. **Install and test**: on macOS and Ubuntu, each formula added or changed by the push or pull request is installed with `brew install pfrederiksen/tap/<name>` and checked with `brew test`. Run the workflow manually (**Actions → Tests → Run workflow**) to test every formula or a space-separated list of formulae.
 
 ### Prerequisites
 
@@ -132,22 +139,25 @@ brew install ./Formula/mcpsec.rb
 
 ### Audit and test
 
+Style-check the formula files in your checkout:
+
 ```bash
-brew audit --strict ./Formula/<name>.rb
-brew test ./Formula/<name>.rb
+brew style ./Formula
 ```
 
-After the tap is installed via `brew tap pfrederiksen/tap`, the same checks work with the tapped names:
+Audit and test use tapped names (Homebrew resolves them from the installed tap, so push or tap your branch first):
 
 ```bash
 brew audit --strict pfrederiksen/tap/<name>
 brew test pfrederiksen/tap/<name>
 ```
 
+CI runs the same checks; see [Continuous integration](#continuous-integration).
+
 ### Updating a formula
 
 1. Bump `url` / `version` and refresh `sha256` checksums for every platform archive (or the single source tarball for Python formulas).
-2. For GoReleaser-generated formulas, prefer replacing the file with the artifact published by that project’s release pipeline rather than hand-editing platform blocks.
+2. For GoReleaser-generated formulas, prefer replacing the file with the artifact published by that project’s release pipeline rather than hand-editing platform blocks. Generated files can reintroduce `brew style` findings (for example `def install` nested inside `on_macos`/`on_linux` blocks, or a redundant `version` line); CI flags these, so fix them in the same pull request or in the project's GoReleaser config.
 3. Run `brew audit --strict` and `brew test` against the updated formula before merging.
 
 Binary bottles are not committed to this repository (see `.gitignore` for `*.bottle.*`).
@@ -156,6 +166,7 @@ Binary bottles are not committed to this repository (see `.gitignore` for `*.bot
 
 ```text
 Formula/          Homebrew formula Ruby files (one per package)
+.github/workflows/tests.yml  CI: style, audit, install and test
 docs/images/      README header image
 LICENSE           MIT license for this tap repository
 README.md         This file

@@ -5,7 +5,6 @@
 class Mcpsec < Formula
   desc "OWASP MCP Top 10 security scanner for Model Context Protocol servers"
   homepage "https://github.com/pfrederiksen/mcpsec"
-  version "1.3.0"
   license "Apache-2.0"
 
   on_macos do

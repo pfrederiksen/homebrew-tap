@@ -5,25 +5,16 @@
 class RivianLs < Formula
   desc "Production-quality TUI + headless CLI for monitoring Rivian vehicle telemetry"
   homepage "https://github.com/pfrederiksen/rivian-ls"
-  version "0.5.8"
   license "MIT"
 
   on_macos do
     on_intel do
       url "https://github.com/pfrederiksen/rivian-ls/releases/download/v0.5.8/rivian-ls_0.5.8_Darwin_x86_64.tar.gz"
       sha256 "699ecf1055a9289c64bbbbeb9bbb29f8f90882845edcca1230c2cfe5cb862f1c"
-
-      def install
-        bin.install "rivian-ls"
-      end
     end
     on_arm do
       url "https://github.com/pfrederiksen/rivian-ls/releases/download/v0.5.8/rivian-ls_0.5.8_Darwin_arm64.tar.gz"
       sha256 "9668db9c78935d08d02140dde917f849b1b9620ad90131f26a10230147fc727a"
-
-      def install
-        bin.install "rivian-ls"
-      end
     end
   end
 
@@ -32,22 +23,18 @@ class RivianLs < Formula
       if Hardware::CPU.is_64_bit?
         url "https://github.com/pfrederiksen/rivian-ls/releases/download/v0.5.8/rivian-ls_0.5.8_Linux_x86_64.tar.gz"
         sha256 "2e5b2638e5d2b38c725087753b204624d4764f0df87e8be46d5962f4f3b8ae5f"
-
-        def install
-          bin.install "rivian-ls"
-        end
       end
     end
     on_arm do
       if Hardware::CPU.is_64_bit?
         url "https://github.com/pfrederiksen/rivian-ls/releases/download/v0.5.8/rivian-ls_0.5.8_Linux_arm64.tar.gz"
         sha256 "029ef680bbc298ed54a5f6502f1f65a422859a9186c518f51db5930667078237"
-
-        def install
-          bin.install "rivian-ls"
-        end
       end
     end
+  end
+
+  def install
+    bin.install "rivian-ls"
   end
 
   test do
