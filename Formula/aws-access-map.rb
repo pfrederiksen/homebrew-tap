@@ -34,6 +34,6 @@ class AwsAccessMap < Formula
   end
 
   test do
-    system "#{bin}/aws-access-map", "--version"
+    system bin/"aws-access-map", "version"
   end
 end
