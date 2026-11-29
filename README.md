@@ -2,7 +2,7 @@
 
 # pfrederiksen Homebrew Tap
 
-Personal [Homebrew](https://brew.sh) tap for CLI tools and services maintained under the [pfrederiksen](https://github.com/pfrederiksen) GitHub account. Formulas install prebuilt release binaries where available, or build Python packages into Homebrew-managed virtual environments from tagged GitHub archives, GitHub release tarballs, or PyPI source distributions.
+Personal [Homebrew](https://brew.sh) tap for CLI tools and services maintained under the [pfrederiksen](https://github.com/pfrederiksen) GitHub account. Formulas install prebuilt release binaries where available, or build Python packages into Homebrew-managed virtual environments from tagged GitHub archives or GitHub release tarballs.
 
 ## Install
 
@@ -16,7 +16,6 @@ Install any formula by name (examples):
 
 ```bash
 brew install agent-scope-diff
-brew install openclaw-cron-lint
 brew install mcpsec
 brew install rivian-ls
 ```
@@ -63,21 +62,19 @@ Platform notes from the formulas:
 
 ### Python formulas
 
-Installed via Homebrew Python virtualenvs (or a thin Python module wrapper for `openclaw-session-grep`). Sources are GitHub tag archives, a GitHub release tarball, or PyPI sdists as declared in each formula.
+Installed via Homebrew Python virtualenvs. Sources are GitHub tag archives or a GitHub release tarball, as declared in each formula.
 
 | Formula | Version | Python | Source | Description |
 | --- | --- | --- | --- | --- |
 | [`agent-scope-diff`](https://github.com/pfrederiksen/agent-scope-diff) | 0.1.0 | 3.13 | GitHub tag | Risk-focused diffs for agent manifests and tool permission snapshots |
 | [`birdweather-mcp`](https://github.com/pfrederiksen/birdweather-mcp) | 0.2.5 | 3.14 | GitHub tag | Self-hostable MCP server for BirdWeather station detections and stats |
 | [`ocsfkit`](https://github.com/pfrederiksen/ocsfkit) | 0.9.0 | 3.13 | GitHub release tarball | OCSF workbench for security telemetry normalization and explainability |
-| [`openclaw-cost-diff`](https://github.com/pfrederiksen/openclaw-cost-diff) | 0.1.5 | 3.13 | GitHub tag | Compare OpenClaw token usage and API cost |
-| [`openclaw-cron-lint`](https://github.com/pfrederiksen/openclaw-cron-lint) | 0.1.0 | 3.13 | GitHub tag | Lint OpenClaw cron job configurations for risky delivery patterns |
-| [`openclaw-cron-replay`](https://github.com/pfrederiksen/openclaw-cron-replay) | 0.1.1 | 3.13 | GitHub tag | Replay OpenClaw cron job formatting and delivery decisions locally |
-| [`openclaw-route-check`](https://github.com/pfrederiksen/openclaw-route-check) | 0.1.2 | 3.13 | PyPI sdist | Static routing checks for OpenClaw messages, cron jobs, and announce deliveries |
-| [`openclaw-session-grep`](https://github.com/pfrederiksen/openclaw-session-grep) | 0.1.2 | 3.12 | PyPI sdist | Fast local search for OpenClaw session transcript JSONL files |
-| [`openclaw-tool-audit`](https://github.com/pfrederiksen/openclaw-tool-audit) | 0.1.4 | 3.12 | PyPI sdist | Audit OpenClaw allowed tools against observed tool usage |
 
 `ocsfkit` also depends on `rust` (build) and `libyaml`. `birdweather-mcp` depends on Homebrew `certifi`, `cryptography`, `pydantic`, and `rpds-py` in addition to Python 3.14.
+
+### Removed formulas
+
+The `openclaw-cost-diff`, `openclaw-cron-lint`, `openclaw-cron-replay`, `openclaw-route-check`, `openclaw-session-grep`, and `openclaw-tool-audit` formulas were removed in November 2026 when their source repositories were retired. If you have one installed, remove it with `brew uninstall <formula>`.
 
 ## Quick start / Usage
 
@@ -85,7 +82,6 @@ After install, each formula places a binary on your `PATH` matching the formula 
 
 ```bash
 agent-scope-diff --help
-openclaw-cron-lint --help
 mcpsec version
 rivian-ls version
 vga-events --help
@@ -99,15 +95,6 @@ Examples taken from formula test blocks (flags and shapes that this tap’s form
 # Diff two agent tool permission snapshots (summary only, no ANSI color)
 agent-scope-diff before.json after.json --no-color --summary-only
 
-# Lint OpenClaw cron jobs; emit JSON and fail when severity is high or worse
-openclaw-cron-lint jobs.json --json --fail-on high
-
-# Replay delivery decisions for one cron job
-openclaw-cron-replay --job digest --jobs jobs.json
-
-# Static routing check for a session key
-openclaw-route-check --session 'agent:main:telegram:group:-1001234567890'
-
 # Query a field from an OCSF event document
 ocsfkit query event.json severity_id
 ```
@@ -116,11 +103,7 @@ For full CLI reference, configuration files, and environment variables for a giv
 
 ## Output and exit codes
 
-Behavior is defined by each upstream CLI. One exit-code contract exercised by a formula test in this tap:
-
-- `openclaw-cron-lint … --fail-on high` exits with status `1` when findings meet or exceed the requested severity (the formula test asserts this alongside JSON output containing `"rule_id": "OC001"`).
-
-Other formulas’ tests primarily assert help/version output or successful command runs.
+Behavior and exit codes are defined by each upstream CLI. The formula tests in this tap assert help/version output or successful command runs; see each project's repository for its exit-code contract.
 
 ## Development
 
