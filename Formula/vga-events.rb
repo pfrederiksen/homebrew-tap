@@ -5,20 +5,21 @@
 class VgaEvents < Formula
   desc "CLI tool to check for newly-added VGA Golf state events"
   homepage "https://github.com/pfrederiksen/vga-events"
+  version "0.8.6"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/pfrederiksen/vga-events/releases/download/v0.8.5/vga-events_0.8.5_darwin_amd64.tar.gz"
-      sha256 "6be02a49ec9edcfba86395f0055bb12508f4196eef3a93537b0d4b908b952a5a"
+      url "https://github.com/pfrederiksen/vga-events/releases/download/v0.8.6/vga-events_0.8.6_darwin_amd64.tar.gz"
+      sha256 "ca18a620e3e5e9702e291688c4b756316dfbeca530027694b3f0390ecd73e4f4"
 
       define_method(:install) do
         bin.install "vga-events"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/pfrederiksen/vga-events/releases/download/v0.8.5/vga-events_0.8.5_darwin_arm64.tar.gz"
-      sha256 "72aa59b661cbc330bbffe0c62758004d231d1d92519cbf841645d66b03b0d892"
+      url "https://github.com/pfrederiksen/vga-events/releases/download/v0.8.6/vga-events_0.8.6_darwin_arm64.tar.gz"
+      sha256 "41f589d7e4cc44068119b4be19d84331e15753319baa771531523a6dc14ca99c"
 
       define_method(:install) do
         bin.install "vga-events"
@@ -28,15 +29,15 @@ class VgaEvents < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/pfrederiksen/vga-events/releases/download/v0.8.5/vga-events_0.8.5_linux_amd64.tar.gz"
-      sha256 "8a845a329ea2a224a9dcb3508e856d97a07f9e4d3ddea7f057cb7ce8bebfe229"
+      url "https://github.com/pfrederiksen/vga-events/releases/download/v0.8.6/vga-events_0.8.6_linux_amd64.tar.gz"
+      sha256 "52b00545c4cd37860bce9e5d25823659b1e7af4bd4d48d570b4618a69255025b"
       define_method(:install) do
         bin.install "vga-events"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/pfrederiksen/vga-events/releases/download/v0.8.5/vga-events_0.8.5_linux_arm64.tar.gz"
-      sha256 "fefe3e36716cd908a4efeff6fcd2e0a4b2f51cf85449109f0363ea66e763fd14"
+      url "https://github.com/pfrederiksen/vga-events/releases/download/v0.8.6/vga-events_0.8.6_linux_arm64.tar.gz"
+      sha256 "6515112198cf9b2678899d2d4590096f1899ce8f987f7ef2183e49eb1cbeedbc"
       define_method(:install) do
         bin.install "vga-events"
       end
