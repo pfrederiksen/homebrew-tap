@@ -5,7 +5,6 @@
 class BlastRadius < Formula
   desc "Local-first AWS dependency graph CLI to understand blast radius before changes"
   homepage "https://github.com/pfrederiksen/blast-radius"
-  version "0.1.1"
   license "Apache-2.0"
 
   on_macos do
@@ -45,6 +44,6 @@ class BlastRadius < Formula
   end
 
   test do
-    system "#{bin}/blast-radius --help"
+    system bin/"blast-radius", "--help"
   end
 end

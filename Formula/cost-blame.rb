@@ -5,7 +5,6 @@
 class CostBlame < Formula
   desc "Local-first CLI to attribute AWS cost spikes to services, tags, and likely resources"
   homepage "https://github.com/pfrederiksen/cost-blame"
-  version "0.2.4"
   license "Apache-2.0"
 
   on_macos do

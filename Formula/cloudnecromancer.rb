@@ -5,7 +5,6 @@
 class Cloudnecromancer < Formula
   desc "Reconstruct point-in-time AWS infrastructure snapshots by replaying CloudTrail events"
   homepage "https://github.com/pfrederiksen/cloudnecromancer"
-  version "0.3.1"
   license "MIT"
 
   on_macos do

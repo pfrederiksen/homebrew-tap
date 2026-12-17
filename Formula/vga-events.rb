@@ -5,7 +5,6 @@
 class VgaEvents < Formula
   desc "CLI tool to check for newly-added VGA Golf state events"
   homepage "https://github.com/pfrederiksen/vga-events"
-  version "0.8.6"
   license "MIT"
 
   on_macos do
