@@ -5,7 +5,6 @@
 class AwsAccessMap < Formula
   desc "Instant 'who can reach this?' mapping for AWS resources"
   homepage "https://github.com/pfrederiksen/aws-access-map"
-  version "1.0.3"
   license "MIT"
 
   on_macos do
@@ -45,6 +44,6 @@ class AwsAccessMap < Formula
   end
 
   test do
-    system "#{bin}/aws-access-map --version"
+    system bin/"aws-access-map", "version"
   end
 end
