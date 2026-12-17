@@ -5,35 +5,46 @@
 class BlastRadius < Formula
   desc "Local-first AWS dependency graph CLI to understand blast radius before changes"
   homepage "https://github.com/pfrederiksen/blast-radius"
+  version "0.1.1"
   license "Apache-2.0"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/pfrederiksen/blast-radius/releases/download/v0.1.0/blast-radius_0.1.0_Darwin_x86_64.tar.gz"
-      sha256 "bf3ab5429444499192396909edb82a529c03d2921e1e8360025a257276ee3907"
+      url "https://github.com/pfrederiksen/blast-radius/releases/download/v0.1.1/blast-radius_0.1.1_Darwin_x86_64.tar.gz"
+      sha256 "81089a7ff928e2a00317654cd1551b1ca6154ab4b99fd879ae9f5706135abf7b"
+
+      define_method(:install) do
+        bin.install "blast-radius"
+      end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/pfrederiksen/blast-radius/releases/download/v0.1.0/blast-radius_0.1.0_Darwin_arm64.tar.gz"
-      sha256 "b5f974dcfb7ee1a066c9950f007cbe07b43a2269c9dbf6cca90820e15181537d"
+      url "https://github.com/pfrederiksen/blast-radius/releases/download/v0.1.1/blast-radius_0.1.1_Darwin_arm64.tar.gz"
+      sha256 "ba38fa1d502b15aa441544d20c34f544b7fb309ac27372c8c76f920b5553ab9c"
+
+      define_method(:install) do
+        bin.install "blast-radius"
+      end
     end
   end
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/pfrederiksen/blast-radius/releases/download/v0.1.0/blast-radius_0.1.0_Linux_x86_64.tar.gz"
-      sha256 "958a789d08a3c554e511db5d0bc576390dccf837d1a41fc65d01cf01ebd5ea4b"
+      url "https://github.com/pfrederiksen/blast-radius/releases/download/v0.1.1/blast-radius_0.1.1_Linux_x86_64.tar.gz"
+      sha256 "88010e16481c8372434cf8201349a8a40a7b2b2c01d8e4943b59cb226a177268"
+      define_method(:install) do
+        bin.install "blast-radius"
+      end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/pfrederiksen/blast-radius/releases/download/v0.1.0/blast-radius_0.1.0_Linux_arm64.tar.gz"
-      sha256 "f4363071e7a2c1816f4ce6ccd421044cdefe846989ee6122d6df28c449b8826b"
+      url "https://github.com/pfrederiksen/blast-radius/releases/download/v0.1.1/blast-radius_0.1.1_Linux_arm64.tar.gz"
+      sha256 "bb9bbcad142ee2b0b8a0f2894d4bfb93a6a7742c27b852edfafe924ab5a506c6"
+      define_method(:install) do
+        bin.install "blast-radius"
+      end
     end
-  end
-
-  def install
-    bin.install "blast-radius"
   end
 
   test do
-    system "#{bin}/blast-radius", "--help"
+    system "#{bin}/blast-radius --help"
   end
 end
