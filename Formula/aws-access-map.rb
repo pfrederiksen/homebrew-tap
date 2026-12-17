@@ -5,35 +5,46 @@
 class AwsAccessMap < Formula
   desc "Instant 'who can reach this?' mapping for AWS resources"
   homepage "https://github.com/pfrederiksen/aws-access-map"
+  version "1.0.3"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/pfrederiksen/aws-access-map/releases/download/v1.0.2/aws-access-map-darwin-x86_64.tar.gz"
-      sha256 "dd6a4be051897f8c8d50dacca10a3924df5deed5f2bec05ee69519ef3e224614"
+      url "https://github.com/pfrederiksen/aws-access-map/releases/download/v1.0.3/aws-access-map-darwin-x86_64.tar.gz"
+      sha256 "2397f94067479e528df15b101f4e65f54bbbffbab8284227704521637c6ee126"
+
+      define_method(:install) do
+        bin.install "aws-access-map"
+      end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/pfrederiksen/aws-access-map/releases/download/v1.0.2/aws-access-map-darwin-arm64.tar.gz"
-      sha256 "851895c0f9f1680e61b245834fac1086458e6550cd59964a0acaab9856b3242b"
+      url "https://github.com/pfrederiksen/aws-access-map/releases/download/v1.0.3/aws-access-map-darwin-arm64.tar.gz"
+      sha256 "46575fcac93ee5c7075dfb8ad4264e4e554147fd24a16e9dc368f3c79c4b1f56"
+
+      define_method(:install) do
+        bin.install "aws-access-map"
+      end
     end
   end
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/pfrederiksen/aws-access-map/releases/download/v1.0.2/aws-access-map-linux-x86_64.tar.gz"
-      sha256 "231a4324744b6608b68c057eaa9fa816be50d65c09460374a45473f86b967556"
+      url "https://github.com/pfrederiksen/aws-access-map/releases/download/v1.0.3/aws-access-map-linux-x86_64.tar.gz"
+      sha256 "d80e47037c0baca5964e57e5a56f3a3600a9c1ad5f976a26ae6b64bd4407e33e"
+      define_method(:install) do
+        bin.install "aws-access-map"
+      end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/pfrederiksen/aws-access-map/releases/download/v1.0.2/aws-access-map-linux-arm64.tar.gz"
-      sha256 "5403d2259c527e125dbb3777ee6067f65bfa6045c9f6b58f47258566dcf13a93"
+      url "https://github.com/pfrederiksen/aws-access-map/releases/download/v1.0.3/aws-access-map-linux-arm64.tar.gz"
+      sha256 "c71f542a6ef904b5fe2e4175f0ec59d8dbe95cccd4b63f70b937427681c56fc7"
+      define_method(:install) do
+        bin.install "aws-access-map"
+      end
     end
-  end
-
-  def install
-    bin.install "aws-access-map"
   end
 
   test do
-    system bin/"aws-access-map", "version"
+    system "#{bin}/aws-access-map --version"
   end
 end
