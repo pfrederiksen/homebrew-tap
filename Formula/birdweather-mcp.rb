@@ -6,8 +6,8 @@ class BirdweatherMcp < Formula
 
   desc "Self-hostable MCP server for BirdWeather station detections and stats"
   homepage "https://github.com/pfrederiksen/birdweather-mcp"
-  url "https://github.com/pfrederiksen/birdweather-mcp/archive/refs/tags/v0.2.5.tar.gz"
-  sha256 "465ebbb7fb70eb8c6904d92f587daf5f94327b42cfa02f1585cfdc0d83910439"
+  url "https://github.com/pfrederiksen/birdweather-mcp/archive/refs/tags/v0.2.6.tar.gz"
+  sha256 "df7366ad7d033f1c6ee0b8b27961f6db0cc03cb10e81d35fe0e3dce92512a6d6"
   license "MIT"
 
   depends_on "certifi"
