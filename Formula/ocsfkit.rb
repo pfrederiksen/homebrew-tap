@@ -7,8 +7,8 @@ class Ocsfkit < Formula
 
   desc "OCSF workbench for security telemetry normalization and explainability"
   homepage "https://github.com/pfrederiksen/ocsfkit"
-  url "https://github.com/pfrederiksen/ocsfkit/releases/download/v0.9.0/ocsfkit-0.9.0.tar.gz"
-  sha256 "7ebe536486f69c2a18d949155873caef6a13f5f51f7a24265c5a2797d255609e"
+  url "https://github.com/pfrederiksen/ocsfkit/releases/download/v0.12.1/ocsfkit-0.12.1.tar.gz"
+  sha256 "27049622725076dfe1c124e4e629911d3dba1fed26e0c39fdaf9b5cb8bed66b7"
   license "MIT"
 
   depends_on "rust" => :build
