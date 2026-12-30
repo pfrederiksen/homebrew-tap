@@ -114,7 +114,7 @@ There is no application source tree here—only `Formula/*.rb`, this README, `LI
 `.github/workflows/tests.yml` runs on every push to `main`, on pull requests, and on demand:
 
 1. **Style and audit**: `brew test-bot --only-tap-syntax` runs `brew style` and `brew audit` across the whole tap (Ubuntu).
-2. **Install and test**: on macOS and Ubuntu, each formula added or changed by the push or pull request is installed with `brew install pfrederiksen/tap/<name>` and checked with `brew test`. Run the workflow manually (**Actions → Tests → Run workflow**) to test every formula or a space-separated list of formulae.
+2. **Install and test**: on Ubuntu (Linuxbrew), each formula added or changed by the push or pull request is installed with `brew install pfrederiksen/tap/<name>` and checked with `brew test`. Run the workflow manually (**Actions → Tests → Run workflow**) to test every formula or a space-separated list of formulae.
 
 ### Prerequisites
 
